@@ -1,10 +1,11 @@
 #include "AnimationGenerator.h"
 
-#include "./DefinitionGenerator.h"
+#include "DefinitionGenerator.h"
+#include "StringUtils.h"
+
+#include <map>
 #include <set>
 #include <string>
-#include <map>
-#include "../StringUtils.h"
 
 std::shared_ptr<NodeAnimationInfo> findNodesForWithAnimation(const aiScene* scene, const std::vector<aiNode*>& usedNodes, float modelScale) {
     std::set<std::string> animatedNodeNames;

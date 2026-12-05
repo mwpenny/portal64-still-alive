@@ -1,9 +1,9 @@
 #ifndef __COLLISION_GENERATOR_H__
 #define __COLLISION_GENERATOR_H__
 
-#include "DefinitionGenerator.h"
-#include "../DisplayListSettings.h"
 #include "CollisionQuad.h"
+#include "DefinitionGenerator.h"
+#include "DisplayListSettings.h"
 
 #define COLLISION_GRID_CELL_SIZE    4
 

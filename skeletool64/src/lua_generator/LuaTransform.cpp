@@ -5,8 +5,8 @@
 #include "LuaBasicTypes.h"
 #include "LuaUtils.h"
 
-#include <sstream>
 #include <iomanip>
+#include <sstream>
 
 /***
  @function from_pos_rot_scale

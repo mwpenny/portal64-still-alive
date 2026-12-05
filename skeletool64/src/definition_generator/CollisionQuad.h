@@ -1,8 +1,9 @@
 #ifndef __COLLISION_QUAD_H__
 #define __COLLISION_QUAD_H__
 
+#include "ExtendedMesh.h"
+
 #include <assimp/mesh.h>
-#include "../ExtendedMesh.h"
 
 struct CollisionQuad {
     CollisionQuad(aiMesh* mesh, const aiMatrix4x4& transform);

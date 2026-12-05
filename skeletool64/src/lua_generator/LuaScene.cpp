@@ -2,13 +2,13 @@
 
 #include "LuaScene.h"
 
+#include "definition_generator/MeshDefinitionGenerator.h"
 #include "LuaBasicTypes.h"
-#include "LuaTransform.h"
 #include "LuaMesh.h"
+#include "LuaTransform.h"
 #include "LuaUtils.h"
-#include <iostream>
 
-#include "../definition_generator/MeshDefinitionGenerator.h"
+#include <iostream>
 
 const aiScene* gLuaCurrentScene;
 CFileDefinition* gLuaCurrentFileDefinition;

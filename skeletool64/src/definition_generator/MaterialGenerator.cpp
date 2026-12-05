@@ -1,7 +1,7 @@
 #include "MaterialGenerator.h"
 
-#include "../StringUtils.h"
-#include "../materials/RenderMode.h"
+#include "materials/RenderMode.h"
+#include "StringUtils.h"
 
 MaterialGenerator::MaterialGenerator(const DisplayListSettings& settings): mSettings(settings) {}
 
@@ -37,7 +37,7 @@ void MaterialGenerator::GenerateDefinitions(const aiScene* scene, CFileDefinitio
     std::set<std::shared_ptr<PaletteDefinition>> palettes;
 
     for (auto& entry : mSettings.mMaterials) {
-        if (entry.second->mExcludeFromOutut) {
+        if (entry.second->mExcludeFromOutput) {
             continue;
         }
 
@@ -71,7 +71,7 @@ void MaterialGenerator::GenerateDefinitions(const aiScene* scene, CFileDefinitio
     std::vector<std::shared_ptr<Material>> materialsAsVector;
 
     for (auto& entry : mSettings.mMaterials) {
-        if (entry.second->mExcludeFromOutut) {
+        if (entry.second->mExcludeFromOutput) {
             continue;
         }
         

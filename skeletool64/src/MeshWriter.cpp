@@ -1,11 +1,11 @@
 #include "MeshWriter.h"
 
+#include "DisplayListGenerator.h"
+#include "RCPState.h"
+#include "StringUtils.h"
+
 #include <set>
 #include <sstream>
-
-#include "RCPState.h"
-#include "DisplayListGenerator.h"
-#include "StringUtils.h"
 
 MaterialCollector::MaterialCollector(): mSceneCount(0) {}
 

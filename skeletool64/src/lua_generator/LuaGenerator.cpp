@@ -1,17 +1,17 @@
 #include "LuaGenerator.h"
-#include "../FileUtils.h"
 
+#include "FileUtils.h"
+#include "LuaBasicTypes.h"
 #include "LuaDefinitionWriter.h"
-#include "LuaTransform.h"
+#include "LuaDisplayListSettings.h"
+#include "LuaMesh.h"
 #include "LuaNodeGroups.h"
 #include "LuaScene.h"
-#include "LuaMesh.h"
-#include "LuaDisplayListSettings.h"
-#include "LuaBasicTypes.h"
+#include "LuaTransform.h"
 #include "LuaYaml.h"
 
-#include <lua.hpp>
 #include <iostream>
+#include <lua.hpp>
 
 #define EMIT(name) extern const char _binary_lua_##name##_luac[]; extern const size_t _binary_lua_##name##_luac_size[];
 #include "LuaFiles.h"

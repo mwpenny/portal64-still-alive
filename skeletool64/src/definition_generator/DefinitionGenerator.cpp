@@ -1,8 +1,8 @@
 #include "DefinitionGenerator.h"
 
-#include <iostream>
+#include "StringUtils.h"
 
-#include "../StringUtils.h"
+#include <iostream>
 
 DefinitionGenerator::DefinitionGenerator() {}
 DefinitionGenerator::~DefinitionGenerator() {}

@@ -1,18 +1,18 @@
-
 #include "MaterialParser.h"
 
-#include "yaml-cpp/yaml.h"
+#include "CombineMode.h"
+#include "FileUtils.h"
+#include "RenderMode.h"
+#include "TextureCache.h"
+
 #include <algorithm>
-#include <string.h>
+#include <stdexcept>
 #include <sstream>
 #include <string>
-#include <stdexcept>
+#include <string.h>
 #include <map>
 
-#include "./TextureCache.h"
-#include "../FileUtils.h"
-#include "./RenderMode.h"
-#include "CombineMode.h"
+#include <yaml-cpp/yaml.h>
 
 ParseError::ParseError(const std::string& message) :
     mMessage(message) {
@@ -804,7 +804,7 @@ std::shared_ptr<Material> parseMaterial(const std::string& name, const YAML::Nod
 
     auto excludeFromOutput = node["excludeFromOutput"];
 
-    material->mExcludeFromOutut = excludeFromOutput.IsDefined() && excludeFromOutput.as<bool>();
+    material->mExcludeFromOutput = excludeFromOutput.IsDefined() && excludeFromOutput.as<bool>();
 
     auto properties = node["properties"];
 

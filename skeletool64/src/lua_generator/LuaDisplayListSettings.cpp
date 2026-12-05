@@ -2,11 +2,12 @@
 
 #include "LuaDisplayListSettings.h"
 
-#include <string.h>
-#include "./LuaMesh.h"
-#include "LuaTransform.h"
 #include "LuaBasicTypes.h"
+#include "LuaMesh.h"
+#include "LuaTransform.h"
 #include "LuaUtils.h"
+
+#include <string.h>
 
 Material* luaGetMaterial(lua_State* L, const DisplayListSettings& defaults) {
     int materialType = lua_type(L, -1);

@@ -1,10 +1,11 @@
 #ifndef __MATERIAL_STATE_H__
 #define __MATERIAL_STATE_H__
 
-#include <inttypes.h>
-#include "TextureDefinition.h"
+#include "CFileDefinition.h"
 #include "MaterialEnums.h"
-#include "../CFileDefinition.h"
+#include "TextureDefinition.h"
+
+#include <inttypes.h>
 
 struct FlagList {
     FlagList();

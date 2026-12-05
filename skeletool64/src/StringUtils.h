@@ -1,5 +1,5 @@
-#ifndef _STRING_UTILS_H
-#define _STRING_UTILS_H
+#ifndef _STRING_UTILS_H_
+#define _STRING_UTILS_H_
 
 #include <string>
 #include <vector>

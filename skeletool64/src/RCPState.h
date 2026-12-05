@@ -1,12 +1,12 @@
-#ifndef _RCP_STATE_H
-#define _RCP_STATE_H
-
-#include <vector>
+#ifndef _RCP_STATE_H_
+#define _RCP_STATE_H_
 
 #include "BoneHierarchy.h"
 #include "DisplayList.h"
 #include "ErrorCode.h"
 #include "materials/MaterialState.h"
+
+#include <vector>
 
 struct VertexData {
     VertexData();

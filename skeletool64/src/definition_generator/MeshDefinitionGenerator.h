@@ -2,8 +2,8 @@
 #define __MESH_DEFINTION_GENERATOR_H__
 
 #include "DefinitionGenerator.h"
-#include "../DisplayListSettings.h"
-#include "../RenderChunk.h"
+#include "DisplayListSettings.h"
+#include "RenderChunk.h"
 
 struct ArmatureDefinitionResults {
     std::string modelName;

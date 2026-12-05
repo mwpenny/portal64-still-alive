@@ -1,9 +1,9 @@
-
 #include "ExtendedMesh.h"
+
+#include "MathUtil.h"
 
 #include <algorithm>
 #include <iostream>
-#include "MathUtil.h"
 
 aiMesh* copyMesh(aiMesh* mesh) {
     aiMesh* result = new aiMesh();

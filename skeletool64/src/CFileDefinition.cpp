@@ -1,10 +1,11 @@
 #include "CFileDefinition.h"
-#include <stdio.h>
-#include <iostream>
-#include "StringUtils.h"
+
 #include "FileUtils.h"
+#include "StringUtils.h"
 
 #include <fstream>
+#include <iostream>
+#include <stdio.h>
 
 VertexBufferDefinition::VertexBufferDefinition(std::shared_ptr<ExtendedMesh> targetMesh, std::string name, VertexType vertexType, int textureWidth, int textureHeight):
     mTargetMesh(targetMesh),

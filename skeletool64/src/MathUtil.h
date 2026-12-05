@@ -1,5 +1,5 @@
-#ifndef MATH_UTIL_H
-#define MATH_UTIL_H
+#ifndef _MATH_UTIL_H_
+#define _MATH_UTIL_H_
 
 #include <assimp/mesh.h>
 

@@ -1,9 +1,11 @@
 #include "SceneLoader.h"
 
+#include "SceneModification.h"
+
+#include <iostream>
+
 #include <assimp/Importer.hpp>
 #include <assimp/postprocess.h>
-#include "SceneModification.h"
-#include <iostream>
 
 aiScene* loadScene(const std::string& filename, bool shouldSimplify, int vertexCacheSize, unsigned int additionalPFlags) {
     Assimp::Importer importer;

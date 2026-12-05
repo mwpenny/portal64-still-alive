@@ -1,12 +1,14 @@
-#ifndef _DISPLAY_LIST_SETTINGS_H
-#define _DISPLAY_LIST_SETTINGS_H
+#ifndef _DISPLAY_LIST_SETTINGS_H_
+#define _DISPLAY_LIST_SETTINGS_H_
 
-#include <string>
+#include "materials/Material.h"
+#include "materials/MaterialState.h"
+
 #include <map>
-#include <assimp/scene.h>
 #include <memory>
-#include "./materials/Material.h"
-#include "./materials/MaterialState.h"
+#include <string>
+
+#include <assimp/scene.h>
 
 #define DEFAULT_MAX_OPTIMIZATION_ITERATIONS 1000
 

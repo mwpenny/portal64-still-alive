@@ -1,5 +1,4 @@
-
-#include "./RCPState.h"
+#include "RCPState.h"
 
 #include <set>
 

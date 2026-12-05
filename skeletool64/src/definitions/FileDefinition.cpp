@@ -1,5 +1,6 @@
 #include "FileDefinition.h"
-#include "../StringUtils.h"
+
+#include "StringUtils.h"
 
 FileDefinition::FileDefinition(const std::string& type, const std::string& name, bool isArray, std::string location) :
     mType(type),

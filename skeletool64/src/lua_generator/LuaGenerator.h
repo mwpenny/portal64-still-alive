@@ -1,11 +1,12 @@
 #ifndef __LUA_GENERATOR_H__
 #define __LUA_GENERATOR_H__
 
-#include <lua.hpp>
+#include "CFileDefinition.h"
+#include "definition_generator/DefinitionGenerator.h"
+#include "DisplayListSettings.h"
+
 #include <assimp/scene.h>
-#include "../CFileDefinition.h"
-#include "../DisplayListSettings.h"
-#include "../definition_generator/DefinitionGenerator.h"
+#include <lua.hpp>
 
 bool checkLuaError(lua_State *L, int errCode, const char* filename);
 

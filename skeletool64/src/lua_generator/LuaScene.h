@@ -1,11 +1,11 @@
 #ifndef __LUA_SCENE_H__
 #define __LUA_SCENE_H__
 
+#include "CFileDefinition.h"
+#include "DisplayListSettings.h"
+
 #include <assimp/scene.h>
 #include <lua.hpp>
-
-#include "../DisplayListSettings.h"
-#include "../CFileDefinition.h"
 
 extern const aiScene* gLuaCurrentScene;
 extern const DisplayListSettings* gLuaCurrentSettings;

@@ -1,13 +1,13 @@
+#include "SceneModification.h"
 
-#include "./SceneModification.h"
+#include "BoneHierarchy.h"
+#include "definition_generator/DefinitionGenerator.h"
+#include "ExtendedMesh.h"
 
-#include <map>
-#include <set>
-#include <memory>
 #include <iostream>
-#include "./BoneHierarchy.h"
-#include "./ExtendedMesh.h"
-#include "./definition_generator/DefinitionGenerator.h"
+#include <map>
+#include <memory>
+#include <set>
 
 void generateVertexMapping(aiMesh* mesh, std::vector<aiFace*> faces, std::map<unsigned int, unsigned int>& result) {
     std::set<unsigned int> usedIndices;

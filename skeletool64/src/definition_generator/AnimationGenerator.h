@@ -1,12 +1,13 @@
 #ifndef __ANIMATION_GENERATOR_H__
 #define __ANIMATION_GENERATOR_H__
 
-#include <assimp/scene.h>
-#include <vector>
-#include <memory>
+#include "CFileDefinition.h"
+#include "DisplayListSettings.h"
 
-#include "../CFileDefinition.h"
-#include "../DisplayListSettings.h"
+#include <memory>
+#include <vector>
+
+#include <assimp/scene.h>
 
 struct AnimationResults {
     std::string initialPoseReference;

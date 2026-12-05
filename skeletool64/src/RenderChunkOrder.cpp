@@ -1,12 +1,12 @@
 #include "RenderChunkOrder.h"
 
-#include "./materials/MaterialTransitionTiming.h"
+#include "materials/MaterialTransitionTiming.h"
 
+#include <algorithm>
 #include <map>
+#include <memory>
 #include <queue>
 #include <vector>
-#include <algorithm>
-#include <memory>
 
 EstimatedTime::EstimatedTime(): materialSwitching(0.0), matrixSwitching(0.0) {
     

@@ -1,16 +1,17 @@
-#ifndef _MESH_WRITER_H
-#define _MESH_WRITER_H
+#ifndef _MESH_WRITER_H_
+#define _MESH_WRITER_H_
 
-#include <set>
+#include "CFileDefinition.h"
+#include "DisplayListSettings.h"
+#include "materials/TextureDefinition.h"
+#include "RenderChunk.h"
+
 #include <map>
 #include <ostream>
+#include <set>
 #include <string>
-#include <assimp/scene.h>
 
-#include "RenderChunk.h"
-#include "DisplayListSettings.h"
-#include "CFileDefinition.h"
-#include "./materials/TextureDefinition.h"
+#include <assimp/scene.h>
 
 class MaterialCollector {
 public:

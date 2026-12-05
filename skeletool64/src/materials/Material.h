@@ -1,5 +1,5 @@
-#ifndef _MATERIAL_H
-#define _MATERIAL_H
+#ifndef _MATERIAL_H_
+#define _MATERIAL_H_
 
 #include <string>
 #include <vector>
@@ -7,14 +7,13 @@
 #include <map>
 #include <ostream>
 
-#include "TextureDefinition.h"
-#include "../DisplayList.h"
-#include "../ExtendedMesh.h"
-#include "MaterialState.h"
-#include "../definitions/DataChunk.h"
-#include "../CFileDefinition.h"
-
+#include "CFileDefinition.h"
+#include "definitions/DataChunk.h"
+#include "DisplayList.h"
+#include "ExtendedMesh.h"
 #include "MaterialEnums.h"
+#include "MaterialState.h"
+#include "TextureDefinition.h"
 
 enum class NormalSource {
     Normal,
@@ -31,7 +30,7 @@ public:
     MaterialState mState;
     std::map<std::string, std::string> mProperties;
     NormalSource mNormalSource;
-    bool mExcludeFromOutut;
+    bool mExcludeFromOutput;
     int mSortOrder;
     PixelRGBAu8 mDefaultVertexColor;
 

@@ -1,19 +1,19 @@
-#ifndef _BONE_HIERARCHY_H
-#define _BONE_HIERARCHY_H
+#ifndef _BONE_HIERARCHY_H_
+#define _BONE_HIERARCHY_H_
 
-#include <assimp/vector3.h>
 #include <assimp/quaternion.h>
 #include <assimp/scene.h>
+#include <assimp/vector3.h>
 
-#include <vector>
-#include <memory>
-#include <string>
-#include <set>
 #include <map>
+#include <memory>
 #include <ostream>
+#include <set>
+#include <string>
+#include <vector>
 
+#include "definitions/DataChunk.h"
 #include "ErrorCode.h"
-#include "./definitions/DataChunk.h"
 
 struct AnimationNodeInfo {
     const aiNode* node;

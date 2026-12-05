@@ -1,9 +1,11 @@
 #include "LuaYaml.h"
 
-#include "yaml-cpp/yaml.h"
-#include <stdlib.h>
+#include "LuaUtils.h"
+
 #include <sstream>
-#include "./LuaUtils.h"
+#include <stdlib.h>
+
+#include <yaml-cpp/yaml.h>
 
 void toLua(lua_State* L, const YAML::Node& node) {
     if (!node.IsDefined() || node.IsNull()) {

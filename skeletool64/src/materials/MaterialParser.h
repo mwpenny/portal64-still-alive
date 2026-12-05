@@ -1,7 +1,8 @@
-#ifndef _MATERIAL_PARSER_H
-#define _MATERIAL_PARSER_H
+#ifndef _MATERIAL_PARSER_H_
+#define _MATERIAL_PARSER_H_
 
 #include "Material.h"
+
 #include <istream>
 #include <map>
 #include <string>

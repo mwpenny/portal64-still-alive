@@ -1,10 +1,11 @@
 #ifndef __FILE_DEFINITION_H__
 #define __FILE_DEFINITION_H__
 
-#include <string>
+#include "DataChunk.h"
+
 #include <ostream>
 #include <set>
-#include "DataChunk.h"
+#include <string>
 
 class FileDefinition {
 public:

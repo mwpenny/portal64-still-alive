@@ -1,6 +1,6 @@
-#include "./DisplayList.h"
+#include "DisplayList.h"
 
-#include "./CFileDefinition.h"
+#include "CFileDefinition.h"
 
 #include <sstream>
 

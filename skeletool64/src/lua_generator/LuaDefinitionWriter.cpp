@@ -1,9 +1,9 @@
 #include "LuaDefinitionWriter.h"
 
 #include "LuaGenerator.h"
-#include "../StringUtils.h"
 #include "LuaMesh.h"
 #include "LuaUtils.h"
+#include "StringUtils.h"
 
 std::unique_ptr<DataChunk> buildDataChunk(lua_State* L);
 

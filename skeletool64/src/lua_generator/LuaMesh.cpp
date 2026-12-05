@@ -2,19 +2,18 @@
 
 #include "LuaMesh.h"
 
+#include "definition_generator/MeshDefinitionGenerator.h"
+#include "definition_generator/MaterialGenerator.h"
+#include "LuaBasicTypes.h"
+#include "LuaDisplayListSettings.h"
+#include "LuaGeometry.h"
+#include "LuaScene.h"
+#include "LuaTransform.h"
+#include "LuaUtils.h"
+#include "materials/RenderMode.h"
+#include "MeshWriter.h"
+
 #include <iomanip>
-
-#include "../definition_generator/MeshDefinitionGenerator.h"
-#include "../definition_generator/MaterialGenerator.h"
-#include "../materials/RenderMode.h"
-#include "./LuaBasicTypes.h"
-#include "./LuaScene.h"
-#include "../MeshWriter.h"
-#include "./LuaDisplayListSettings.h"
-
-#include "./LuaGeometry.h"
-#include "./LuaTransform.h"
-#include "./LuaUtils.h"
 
 template <typename T>
 int luaGetVector3ArrayElement(lua_State* L) {

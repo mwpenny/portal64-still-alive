@@ -2,6 +2,7 @@
 #define __COMBINE_MODE_H__
 
 #include "MaterialState.h"
+
 #include <string>
 
 /*

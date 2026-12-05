@@ -1,10 +1,11 @@
 #ifndef __LUA_MESH_H__
 #define __LUA_MESH_H__
 
-#include <lua.hpp>
+#include "CFileDefinition.h"
+#include "DisplayListSettings.h"
+
 #include <assimp/scene.h>
-#include "../CFileDefinition.h"
-#include "../DisplayListSettings.h"
+#include <lua.hpp>
 
 template <typename T>
 struct LazyVectorWithLength {

@@ -1,8 +1,9 @@
 #ifndef __LUA_DISPLAY_LIST_SETTINGS_H__
 #define __LUA_DISPLAY_LIST_SETTINGS_H__
 
+#include "DisplayListSettings.h"
+
 #include <lua.hpp>
-#include "../DisplayListSettings.h"
 
 void fromLua(lua_State* L, DisplayListSettings& result, const DisplayListSettings& defaults);
 

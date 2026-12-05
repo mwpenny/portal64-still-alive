@@ -1,14 +1,13 @@
 #ifndef __TEXTURE_DEFINITION_H__
 #define __TEXTURE_DEFINITION_H__
 
-#include <vector>
-#include <inttypes.h>
-#include <memory>
-
+#include "definitions/DataChunk.h"
+#include "definitions/FileDefinition.h"
 #include "TextureFormats.h"
 
-#include "../definitions/DataChunk.h"
-#include "../definitions/FileDefinition.h"
+#include <inttypes.h>
+#include <memory>
+#include <vector>
 
 class CImgu8;
 

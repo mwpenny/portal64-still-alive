@@ -1,15 +1,14 @@
-
 #include "TextureDefinition.h"
-#include "../FileUtils.h"
-#include "../math/LeastSquares.h"
-
-#include <iomanip>
-#include <algorithm>
-#include <iomanip>
-#include <assimp/vector3.h>
-#include <assimp/vector3.inl>
 
 #include "CImgu8.h"
+#include "FileUtils.h"
+#include "math/LeastSquares.h"
+
+#include <algorithm>
+#include <iomanip>
+
+#include <assimp/vector3.h>
+#include <assimp/vector3.inl>
 
 DataChunkStream::DataChunkStream() :
     mCurrentBufferPos(0),

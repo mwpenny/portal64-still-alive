@@ -1,10 +1,14 @@
-
 #include "Material.h"
 
-#include "../StringUtils.h"
-#include "../CFileDefinition.h"
+#include "CFileDefinition.h"
+#include "StringUtils.h"
 
-Material::Material(const std::string& name): mName(name), mNormalSource(NormalSource::Normal), mExcludeFromOutut(false), mSortOrder(0) {}
+Material::Material(const std::string& name) :
+    mName(name),
+    mNormalSource(NormalSource::Normal),
+    mExcludeFromOutput(false),
+    mSortOrder(0)
+{}
 
 void Material::Write(CFileDefinition& fileDef, const MaterialState& from, StructureDataChunk& output, bool targetCIBuffer) {
     generateMaterial(fileDef, from, mState, output, targetCIBuffer);

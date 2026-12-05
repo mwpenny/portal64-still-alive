@@ -2,7 +2,7 @@
 #define __MATERIAL_GENERATOR_H__
 
 #include "DefinitionGenerator.h"
-#include "../DisplayListSettings.h"
+#include "DisplayListSettings.h"
 
 class MaterialGenerator : public DefinitionGenerator {
 public:

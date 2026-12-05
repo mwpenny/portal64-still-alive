@@ -1,9 +1,9 @@
-#include <set>
-#include <vector>
+#include "DisplayListGenerator.h"
+
 #include <algorithm>
 #include <map>
-
-#include "./DisplayListGenerator.h"
+#include <set>
+#include <vector>
 
 bool doesFaceFit(std::set<int>& indices, aiFace* face, unsigned int maxVertices) {
     unsigned int misses = 0;

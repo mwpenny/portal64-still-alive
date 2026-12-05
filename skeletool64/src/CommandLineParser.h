@@ -1,11 +1,11 @@
-#ifndef _COMMAND_LINE_PARSER_H
-#define _COMMAND_LINE_PARSER_H
+#ifndef _COMMAND_LINE_PARSER_H_
+#define _COMMAND_LINE_PARSER_H_
 
 #include <assimp/mesh.h>
-#include <string>
-#include <vector>
-#include <string.h>
 #include <iostream>
+#include <string>
+#include <string.h>
+#include <vector>
 
 enum class FileOutputType {
     Mesh,

@@ -1,4 +1,3 @@
-
 #include "CommandLineParser.h"
 
 void parseVector3(const std::string& input, aiVector3D& output) {

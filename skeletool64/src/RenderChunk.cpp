@@ -1,7 +1,6 @@
-
 #include "RenderChunk.h"
-#include <algorithm>
 
+#include <algorithm>
 
 RenderChunk::RenderChunk(): mBonePair(nullptr, nullptr),
     mMesh(nullptr),

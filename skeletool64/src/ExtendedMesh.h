@@ -1,11 +1,13 @@
-#ifndef _EXTENDED_MESH_H
-#define _EXTENDED_MESH_H
+#ifndef _EXTENDED_MESH_H_
+#define _EXTENDED_MESH_H_
 
-#include <assimp/mesh.h>
 #include "BoneHierarchy.h"
-#include <vector>
+
 #include <map>
 #include <set>
+#include <vector>
+
+#include <assimp/mesh.h>
 
 enum class VertexType {
     PosUVNormal,

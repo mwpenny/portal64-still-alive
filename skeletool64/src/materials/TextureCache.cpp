@@ -1,6 +1,6 @@
 #include "TextureCache.h"
 
-#include "../FileUtils.h"
+#include "FileUtils.h"
 
 TextureCache gTextureCache;
 

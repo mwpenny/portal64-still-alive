@@ -1,12 +1,13 @@
 #ifndef __LUA_BASIC_TYPES_H__
 #define __LUA_BASIC_TYPES_H__
 
-#include <lua.hpp>
-#include <string>
-#include <vector>
+#include <iostream>
 #include <map>
 #include <memory>
-#include <iostream>
+#include <string>
+#include <vector>
+
+#include <lua.hpp>
 
 void toLua(lua_State* L, const std::string& string);
 

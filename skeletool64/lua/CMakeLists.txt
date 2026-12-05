@@ -1,3 +1,7 @@
+#################
+## Lua scripts ##
+#################
+
 set(EMBED_RESOURCE "${PROJECT_SOURCE_DIR}/cmake/EmbedResource.cmake")
 
 set(LUA_SCRIPTS

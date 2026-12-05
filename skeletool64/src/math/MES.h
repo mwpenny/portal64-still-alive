@@ -1,9 +1,10 @@
 #ifndef __MES_H__
 #define __MES_H__
 
-#include <assimp/vector3.h>
-#include <assimp/mesh.h>
 #include <vector>
+
+#include <assimp/mesh.h>
+#include <assimp/vector3.h>
 
 struct Sphere {
     Sphere();

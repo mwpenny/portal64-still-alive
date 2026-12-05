@@ -1,7 +1,8 @@
+#include "BoneHierarchy.h"
+
+#include "CFileDefinition.h"
 
 #include <iostream>
-#include "BoneHierarchy.h"
-#include "CFileDefinition.h"
 
 Bone::Bone(int index, std::string name, Bone* parent, const aiVector3D& restPosition, const aiQuaternion& restRotation, const aiVector3D& restScale):
     mIndex(index),

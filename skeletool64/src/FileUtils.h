@@ -1,5 +1,5 @@
-#ifndef _FILE_UTILS_H
-#define _FILE_UTILS_H
+#ifndef _FILE_UTILS_H_
+#define _FILE_UTILS_H_
 
 #include <string>
 

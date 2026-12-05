@@ -1,12 +1,10 @@
 #include "MaterialState.h"
 
 #include "MaterialEnums.h"
-
-#include "RenderMode.h"
-#include <iostream>
-
 #include "MaterialTransitionTiming.h"
+#include "RenderMode.h"
 
+#include <iostream>
 
 FlagList::FlagList() : flags(0), knownFlags(0) {}
 

@@ -1,7 +1,7 @@
 #include "CollisionGenerator.h"
 
-#include "../StringUtils.h"
-#include "../MathUtil.h"
+#include "MathUtil.h"
+#include "StringUtils.h"
 
 #include <algorithm>
 

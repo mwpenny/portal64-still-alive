@@ -1,17 +1,17 @@
-#ifndef _C_FILE_DEFINITION_H
-#define _C_FILE_DEFINITION_H
+#ifndef _C_FILE_DEFINITION_H_
+#define _C_FILE_DEFINITION_H_
+
+#include "definitions/FileDefinition.h"
+#include "ErrorResult.h"
+#include "ExtendedMesh.h"
+#include "materials/TextureDefinition.h"
 
 #include <assimp/mesh.h>
 #include <map>
-#include <string>
-#include <set>
-#include <ostream>
 #include <memory>
-
-#include "./ErrorResult.h"
-#include "./ExtendedMesh.h"
-#include "./definitions/FileDefinition.h"
-#include "./materials/TextureDefinition.h"
+#include <ostream>
+#include <set>
+#include <string>
 
 class VertexBufferDefinition {
 public:

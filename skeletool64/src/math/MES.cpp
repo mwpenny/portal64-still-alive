@@ -1,11 +1,13 @@
 #include "MES.h"
 
-#include <random>
-#include <math.h>
-#include <iostream>
-#include <assimp/scene.h>
 #include "Vector4.h"
+
+#include <iostream>
+#include <math.h>
+#include <random>
 #include <set>
+
+#include <assimp/scene.h>
 
 Sphere::Sphere() : radius(0.0f) {}
 

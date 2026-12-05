@@ -1,8 +1,8 @@
 #ifndef __RENDER_MODE_H__
 #define __RENDER_MODE_H__
 
-#include <vector>
 #include <string>
+#include <vector>
 
 #define	AA_EN		0x8
 #define	Z_CMP		0x10

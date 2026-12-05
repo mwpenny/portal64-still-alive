@@ -1,14 +1,14 @@
 #ifndef __DATA_CHUNK_H__
 #define __DATA_CHUNK_H__
 
+#include <memory>
 #include <ostream>
 #include <sstream>
-#include <memory>
 #include <vector>
 
-#include <assimp/vector3.h>
-#include <assimp/quaternion.h>
 #include <assimp/aabb.h>
+#include <assimp/quaternion.h>
+#include <assimp/vector3.h>
 
 class DataChunk {
 public:

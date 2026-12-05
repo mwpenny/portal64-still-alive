@@ -1,15 +1,15 @@
-#ifndef _RENDER_CHUNK_H
-#define _RENDER_CHUNK_H
+#ifndef _RENDER_CHUNK_H_
+#define _RENDER_CHUNK_H_
 
-#include <assimp/scene.h>
-
-#include "ExtendedMesh.h"
 #include "BoneHierarchy.h"
+#include "ExtendedMesh.h"
 #include "materials/Material.h"
 
-#include <vector>
-#include <memory>
 #include <map>
+#include <memory>
+#include <vector>
+
+#include <assimp/scene.h>
 
 class RenderChunk {
 public:

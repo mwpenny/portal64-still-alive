@@ -1,15 +1,15 @@
 #ifndef __DEFINITION_GENERATOR_H__
 #define __DEFINITION_GENERATOR_H__
 
-#include <assimp/scene.h>
+#include "CFileDefinition.h"
 
-#include <vector>
-#include <map>
-#include <string>
 #include <functional>
+#include <map>
 #include <set>
+#include <string>
+#include <vector>
 
-#include "../CFileDefinition.h"
+#include <assimp/scene.h>
 
 class DefinitionGenerator {
 public:

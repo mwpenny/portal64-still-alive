@@ -1,31 +1,29 @@
+#include "CommandLineParser.h"
+#include "definition_generator/CollisionGenerator.h"
+#include "definition_generator/MeshDefinitionGenerator.h"
+#include "definition_generator/MaterialGenerator.h"
+#include "FileUtils.h"
+#include "lua_generator/LuaGenerator.h"
+#include "materials/MaterialParser.h"
+#include "materials/MaterialState.h"
+#include "materials/MaterialTranslator.h"
+#include "SceneLoader.h"
+#include "SceneWriter.h"
+#include "StringUtils.h"
 
-#include <assimp/mesh.h>
-
-#include <iostream>
 #include <fstream>
+#include <iostream>
 #include <signal.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <stdio.h>
-#include <assimp/postprocess.h>
 
 #ifndef WIN32
 #include <execinfo.h>
 #endif
 
-#include "src/SceneWriter.h"
-#include "src/CommandLineParser.h"
-#include "src/materials/MaterialParser.h"
-#include "src/SceneLoader.h"
-#include "src/FileUtils.h"
-
-#include "src/definition_generator/MeshDefinitionGenerator.h"
-#include "src/definition_generator/CollisionGenerator.h"
-#include "src/definition_generator/MaterialGenerator.h"
-#include "src/materials/MaterialState.h"
-#include "src/materials/MaterialTranslator.h"
-#include "src/StringUtils.h"
-#include "src/lua_generator/LuaGenerator.h"
+#include <assimp/mesh.h>
+#include <assimp/postprocess.h>
 
 void handler(int sig) {
   // print out all the frames to stderr

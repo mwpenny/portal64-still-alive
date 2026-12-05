@@ -1,13 +1,13 @@
-#ifndef _DISPLAY_LIST_H
-#define _DISPLAY_LIST_H
+#ifndef _DISPLAY_LIST_H_
+#define _DISPLAY_LIST_H_
 
-#include <memory>
-#include <vector>
-#include <string>
+#include "definitions/FileDefinition.h"
+#include "materials/MaterialEnums.h"
+
 #include <iostream>
-
-#include "./definitions/FileDefinition.h"
-#include "./materials/MaterialEnums.h"
+#include <memory>
+#include <string>
+#include <vector>
 
 enum class DisplayListCommandType {
     COMMENT,

@@ -2,8 +2,9 @@
 #define __TEXTURE_CACHE_H__
 
 #include "TextureDefinition.h"
-#include <memory>
+
 #include <map>
+#include <memory>
 #include <string>
 
 class TextureCache {

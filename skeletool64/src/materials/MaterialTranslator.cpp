@@ -66,7 +66,7 @@ void fillDefaultMaterials(DisplayListSettings& settings) {
         textureLit->mState.geometryModes.SetFlag((int)GeometryMode::G_LIGHTING, true);
         textureLit->mState.geometryModes.SetFlag((int)GeometryMode::G_SHADE, true);
 
-        textureLit->mExcludeFromOutut = true;
+        textureLit->mExcludeFromOutput = true;
 
         settings.mMaterials[TEXTURE_LIT] = textureLit;
     }
@@ -90,7 +90,7 @@ void fillDefaultMaterials(DisplayListSettings& settings) {
         textureUnlit->mState.geometryModes.SetFlag((int)GeometryMode::G_LIGHTING, false);
         textureUnlit->mState.geometryModes.SetFlag((int)GeometryMode::G_SHADE, true);
 
-        textureUnlit->mExcludeFromOutut = true;
+        textureUnlit->mExcludeFromOutput = true;
 
         settings.mMaterials[TEXTURE_UNLIT] = textureUnlit;
     }
@@ -114,7 +114,7 @@ void fillDefaultMaterials(DisplayListSettings& settings) {
         solidLit->mState.geometryModes.SetFlag((int)GeometryMode::G_LIGHTING, true);
         solidLit->mState.geometryModes.SetFlag((int)GeometryMode::G_SHADE, true);
 
-        solidLit->mExcludeFromOutut = true;
+        solidLit->mExcludeFromOutput = true;
 
         settings.mMaterials[SOLID_LIT] = solidLit;
     }
@@ -138,7 +138,7 @@ void fillDefaultMaterials(DisplayListSettings& settings) {
         solidUnlit->mState.geometryModes.SetFlag((int)GeometryMode::G_LIGHTING, true);
         solidUnlit->mState.geometryModes.SetFlag((int)GeometryMode::G_SHADE, true);
 
-        solidUnlit->mExcludeFromOutut = true;
+        solidUnlit->mExcludeFromOutput = true;
 
         settings.mMaterials[SOLID_UNLIT] = solidUnlit;
     }
@@ -192,7 +192,7 @@ void fillMissingMaterials(TextureCache& cache, const aiScene* fromScene, Display
         std::shared_ptr<Material> result(new Material(*baseMaterial->second));
 
         result->mName = materialName;
-        result->mExcludeFromOutut = false;
+        result->mExcludeFromOutput = false;
 
         if (hasDiffuseTexture) {
             loadTextureFromAiMaterial(cache, *result, diffuseFilename, settings);

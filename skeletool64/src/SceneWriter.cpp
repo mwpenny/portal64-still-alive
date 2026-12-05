@@ -1,20 +1,20 @@
 #include "SceneWriter.h"
 
+#include "BoneHierarchy.h"
+#include "definition_generator/AnimationGenerator.h"
+#include "DisplayList.h"
+#include "DisplayListGenerator.h"
+#include "ExtendedMesh.h"
+#include "FileUtils.h"
+#include "MeshWriter.h"
+#include "RenderChunk.h"
+
+#include <algorithm>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
-#include <filesystem>
-#include <algorithm>
-#include <vector>
 #include <string>
-
-#include "./DisplayList.h"
-#include "./DisplayListGenerator.h"
-#include "./BoneHierarchy.h"
-#include "./ExtendedMesh.h"
-#include "./RenderChunk.h"
-#include "MeshWriter.h"
-#include "FileUtils.h"
-#include "./definition_generator/AnimationGenerator.h"
+#include <vector>
 
 void generateMeshFromScene(const aiScene* scene, CFileDefinition& fileDefinition, DisplayListSettings& settings) {
     BoneHierarchy bones;

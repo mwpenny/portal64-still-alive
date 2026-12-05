@@ -1,12 +1,12 @@
 #include "MeshDefinitionGenerator.h"
 
-#include "../RenderChunk.h"
-#include "../MeshWriter.h"
 #include "AnimationGenerator.h"
-#include "../StringUtils.h"
 #include "MaterialGenerator.h"
-#include "../RenderChunkOrder.h"
-#include "../ZSorter.h"
+#include "MeshWriter.h"
+#include "RenderChunk.h"
+#include "RenderChunkOrder.h"
+#include "StringUtils.h"
+#include "ZSorter.h"
 
 bool extractMaterialAutoTileParameters(Material* material, double& sTile, double& tTile) {
     if (!material) {
