@@ -35,6 +35,7 @@ target_sources(core INTERFACE
     definition_generator/MaterialGenerator.cpp
     definition_generator/MeshDefinitionGenerator.cpp
     definitions/DataChunk.cpp
+    definitions/Definition.cpp
     definitions/FileDefinition.cpp
     lua_generator/LuaBasicTypes.cpp
     lua_generator/LuaDefinitionWriter.cpp

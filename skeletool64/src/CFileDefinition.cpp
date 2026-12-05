@@ -212,7 +212,7 @@ CFileDefinition::CFileDefinition(std::string prefix, float fixedPointScale, floa
 
 void CFileDefinition::AddDefinition(std::unique_ptr<FileDefinition> definition) {
     if (definition->ForResource()) {
-        mResourceNames[definition->ForResource()] = definition->GetName();
+        mResourceNames[definition->ForResource()] = definition->Name();
     }
 
     mDefinitions.push_back(std::move(definition));

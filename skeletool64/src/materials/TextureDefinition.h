@@ -2,6 +2,7 @@
 #define __TEXTURE_DEFINITION_H__
 
 #include "definitions/DataChunk.h"
+#include "definitions/Definition.h"
 #include "definitions/FileDefinition.h"
 #include "TextureFormats.h"
 
@@ -66,7 +67,7 @@ enum class TextureDefinitionEffect {
     PreSwapTexels       = (1 << 6),
 };
 
-class PaletteDefinition {
+class PaletteDefinition : public Definition {
 public:
     PaletteDefinition(const std::string& filename);
 
@@ -74,7 +75,7 @@ public:
 
     std::unique_ptr<FileDefinition> GenerateDefinition(const std::string& name, const std::string& location) const;
 
-    const std::string& Name() const;
+    const std::string& Name() const override;
 
     int LoadBlockSize() const;
     int NBytes() const;
@@ -85,7 +86,7 @@ private:
     std::vector<unsigned long long> mData;
 };
 
-class TextureDefinition {
+class TextureDefinition : public Definition {
 public:
     TextureDefinition(const std::string& filename, G_IM_FMT fmt, G_IM_SIZ siz, TextureDefinitionEffect effects, std::shared_ptr<PaletteDefinition> palette);
     ~TextureDefinition();
@@ -108,7 +109,7 @@ public:
 
     const std::vector<unsigned long long>& GetData() const;
 
-    const std::string& Name() const;
+    const std::string& Name() const override;
 
     bool HasEffect(TextureDefinitionEffect effect) const;
 

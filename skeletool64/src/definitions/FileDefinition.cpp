@@ -48,7 +48,7 @@ const void* FileDefinition::ForResource() const {
     return mForResource;
 }
 
-const std::string& FileDefinition::GetName() const {
+const std::string& FileDefinition::Name() const {
     return mName;
 }
 

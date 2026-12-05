@@ -2,12 +2,13 @@
 #define __FILE_DEFINITION_H__
 
 #include "DataChunk.h"
+#include "Definition.h"
 
 #include <ostream>
 #include <set>
 #include <string>
 
-class FileDefinition {
+class FileDefinition : public Definition {
 public:
     FileDefinition(const std::string& type, const std::string& name, bool isArray, std::string location);
     FileDefinition(const std::string& type, const std::string& name, bool isArray, std::string location, const void* forResource);
@@ -24,7 +25,7 @@ public:
     const std::set<std::string>& GetTypeHeaders();
 
     const void* ForResource() const;
-    const std::string& GetName() const;
+    const std::string& Name() const override;
 protected:
     std::string mType;
     std::string mName;

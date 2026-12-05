@@ -33,8 +33,8 @@ int sortOrderForMaterial(const Material& material) {
 }
 
 void MaterialGenerator::GenerateDefinitions(const aiScene* scene, CFileDefinition& fileDefinition) {
-    std::set<std::shared_ptr<TextureDefinition>> textures;
-    std::set<std::shared_ptr<PaletteDefinition>> palettes;
+    std::set<std::shared_ptr<TextureDefinition>, DefinitionPointerCompare> textures;
+    std::set<std::shared_ptr<PaletteDefinition>, DefinitionPointerCompare> palettes;
 
     for (auto& entry : mSettings.mMaterials) {
         if (entry.second->mExcludeFromOutput) {
@@ -99,14 +99,14 @@ void MaterialGenerator::GenerateDefinitions(const aiScene* scene, CFileDefinitio
             entry->Write(fileDefinition, mSettings.mDefaultMaterialState, dl.GetDataChunk(), mSettings.mTargetCIBuffer);
         }
         std::unique_ptr<FileDefinition> material = dl.Generate("_mat");
-        materialList->AddPrimitive(material->GetName());
+        materialList->AddPrimitive(material->Name());
         fileDefinition.AddDefinition(std::move(material));
 
         std::string revertName = fileDefinition.GetUniqueName(entry->mName + "_revert");
         DisplayList revertDL(revertName);
         generateMaterial(fileDefinition, entry->mState, mSettings.mDefaultMaterialState, revertDL.GetDataChunk(), mSettings.mTargetCIBuffer);
         std::unique_ptr<FileDefinition> materialRevert = revertDL.Generate("_mat");
-        revertList->AddPrimitive(materialRevert->GetName());
+        revertList->AddPrimitive(materialRevert->Name());
         fileDefinition.AddDefinition(std::move(materialRevert));
 
         fileDefinition.AddMacro(MaterialIndexMacroName(entry->mName), std::to_string(index));
