@@ -1,7 +1,7 @@
 # Native Build Setup
 
 > **Note:** The steps and commands below assume you are using Ubuntu Linux or
-a similar Debian derivative (we test the same version as the
+a similar Debian derivative (we test Ubuntu 24.04, the version used by the
 [Docker image](../../Dockerfile#L1)). Building in other environments is possible
 but considered advanced -- you should know what you're doing if trying something
 different. Otherwise, consider [using Docker](./docker_setup.md).
@@ -26,6 +26,14 @@ availability may differ.
 ```sh
 sudo apt install build-essential cmake ffmpeg git imagemagick nodejs pip pipx python3 sox unzip
 ```
+
+The build requires ImageMagick 6.9.12.85 or newer within the 6.x series. Earlier
+6.x versions change brightness and contrast handling and can alter generated
+textures, while ImageMagick 7.x is not accepted by the build. Ubuntu 26.04 and
+some Debian releases no longer provide a suitable version in their default
+repositories. On those systems, use the supported Ubuntu 24.04 environment or
+[Docker](./docker_setup.md), or install a compatible ImageMagick 6.x build
+yourself.
 
 For the following dependencies, first add the following custom repository.
 You will need to build [sfz2n64](https://github.com/lambertjamesd/sfz2n64) and
