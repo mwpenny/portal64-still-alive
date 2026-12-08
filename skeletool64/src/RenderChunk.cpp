@@ -2,7 +2,8 @@
 
 #include <algorithm>
 
-RenderChunk::RenderChunk(): mBonePair(nullptr, nullptr),
+RenderChunk::RenderChunk() :
+    mBonePair(nullptr, nullptr),
     mMesh(nullptr),
     mMeshRoot(nullptr),
     mAttachedDLIndex(-1),
@@ -10,7 +11,7 @@ RenderChunk::RenderChunk(): mBonePair(nullptr, nullptr),
     
 }
 
-RenderChunk::RenderChunk(std::pair<Bone*, Bone*> bonePair, std::shared_ptr<ExtendedMesh> mesh, aiNode* meshRoot, Material* material): 
+RenderChunk::RenderChunk(BonePair bonePair, std::shared_ptr<ExtendedMesh> mesh, aiNode* meshRoot, Material* material) :
     mBonePair(bonePair),
     mMesh(mesh),
     mMeshRoot(meshRoot),
@@ -19,7 +20,7 @@ RenderChunk::RenderChunk(std::pair<Bone*, Bone*> bonePair, std::shared_ptr<Exten
 
 }
 
-RenderChunk::RenderChunk(std::pair<Bone*, Bone*> bonePair, int attachedDLIndex, Material* material): 
+RenderChunk::RenderChunk(BonePair bonePair, int attachedDLIndex, Material* material) :
     mBonePair(bonePair),
     mMesh(NULL),
     mMeshRoot(nullptr),

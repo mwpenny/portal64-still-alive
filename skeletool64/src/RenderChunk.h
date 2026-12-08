@@ -14,11 +14,11 @@
 class RenderChunk {
 public:
     RenderChunk();
-    RenderChunk(std::pair<Bone*, Bone*> bonePair, std::shared_ptr<ExtendedMesh> mesh, aiNode* meshRoot, Material* material);
-    RenderChunk(std::pair<Bone*, Bone*> bonePair, int attachedDLIndex, Material* material);
+    RenderChunk(BonePair bonePair, std::shared_ptr<ExtendedMesh> mesh, aiNode* meshRoot, Material* material);
+    RenderChunk(BonePair bonePair, int attachedDLIndex, Material* material);
     // if bones are the same, chunk cooresponds to a single bone
     // the bones can be null
-    std::pair<Bone*, Bone*> mBonePair;
+    BonePair mBonePair;
     std::shared_ptr<ExtendedMesh> mMesh;
     aiNode* mMeshRoot;
     int mAttachedDLIndex;

@@ -75,7 +75,7 @@ Bone* Bone::StepDownTowards(Bone* ancestor, Bone* decendant) {
     return curr;
 }
 
-bool Bone::CompareBones(Bone* a, Bone* b) {
+bool Bone::CompareBones(const Bone* a, const Bone* b) {
     if (a == nullptr && b == nullptr) {
         return false;
     } else if (a == nullptr) {
@@ -93,6 +93,18 @@ int Bone::GetBoneIndex(Bone* a) {
     } else {
         return a->mIndex;
     }
+}
+
+bool BonePointerCompare::operator()(const Bone* a, const Bone* b) const {
+    return Bone::CompareBones(a, b);
+}
+
+bool BonePairCompare::operator()(const BonePair& a, const BonePair& b) const {
+    if (a.first == b.first) {
+        return Bone::CompareBones(a.second, b.second);
+    }
+
+    return Bone::CompareBones(a.first, b.first);
 }
 
 void BoneHierarchy::PopulateWithAnimationNodeInfo(const NodeAnimationInfo& animInfo, float fixedPointScale, aiQuaternion& rotation) {

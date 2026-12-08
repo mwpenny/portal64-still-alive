@@ -166,12 +166,9 @@ ExtendedMesh::ExtendedMesh(aiMesh* mesh, BoneHierarchy& boneHierarchy) :
         mNormalInverseTransform.resize(mMesh->mNumVertices);
     }
 
-    std::set<Bone*> bonesAsSet;
-
     for (unsigned int boneIndex = 0; boneIndex < mMesh->mNumBones && boneHierarchy.HasData(); ++boneIndex) {
         aiBone* bone = mMesh->mBones[boneIndex];
         Bone* hierarchyBone = boneHierarchy.BoneForName(bone->mName.C_Str());
-        bonesAsSet.insert(hierarchyBone);
         
         aiMatrix3x3 normalTransform(bone->mOffsetMatrix);
         normalTransform = normalTransform.Transpose().Inverse();
@@ -214,7 +211,7 @@ bool ExtendedMesh::isFaceOneBone(aiFace* face) {
     return true;
 }
 
-std::pair<Bone*, Bone*> ExtendedMesh::findTransitionPairForFace(aiFace* face) {
+BonePair ExtendedMesh::findTransitionPairForFace(aiFace* face) {
     Bone* ancestor = mVertexBones[face->mIndices[0]];
 
     for (unsigned int i = 1; i < face->mNumIndices; ++i) {

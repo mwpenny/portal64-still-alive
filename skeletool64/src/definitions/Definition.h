@@ -9,7 +9,7 @@ public:
     virtual ~Definition() = default;
     virtual const std::string& Name() const = 0;
 
-    bool operator<(const Definition& other);
+    bool operator<(const Definition& other) const;
 };
 
 typedef std::shared_ptr<Definition> DefinitionPointer;

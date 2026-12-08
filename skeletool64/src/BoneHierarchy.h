@@ -46,7 +46,7 @@ public:
      */
     static Bone* StepDownTowards(Bone* ancestor, Bone* decendant);
 
-    static bool CompareBones(Bone* a, Bone* b);
+    static bool CompareBones(const Bone* a, const Bone* b);
     // return -1 if a is null
     static int GetBoneIndex(Bone* a);
 private:
@@ -58,6 +58,16 @@ private:
     aiVector3D mRestScale;
 
     std::vector<Bone*> mChildren;
+};
+
+typedef std::pair<Bone*, Bone*> BonePair;
+
+struct BonePointerCompare {
+    bool operator()(const Bone* a, const Bone* b) const;
+};
+
+struct BonePairCompare {
+    bool operator()(const BonePair& a, const BonePair& b) const;
 };
 
 class BoneHierarchy {

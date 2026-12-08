@@ -27,9 +27,9 @@ public:
     std::vector<aiMatrix4x4> mPointInverseTransform;
     std::vector<aiMatrix3x3> mNormalInverseTransform;
     std::vector<Bone*> mVertexBones;
-    std::map<Bone*, std::vector<aiFace*>> mFacesForBone;
+    std::map<Bone*, std::vector<aiFace*>, BonePointerCompare> mFacesForBone;
     // first bone in pair is always the parent of the second
-    std::map<std::pair<Bone*, Bone*>, std::vector<aiFace*>> mBoneSpanningFaces;
+    std::map<BonePair, std::vector<aiFace*>, BonePairCompare> mBoneSpanningFaces;
     aiVector3D bbMin;
     aiVector3D bbMax;
 
@@ -41,7 +41,7 @@ public:
     void CubeProjectTex(double sTile, double tTile, aiQuaternion rotation, aiVector3D translation);
 
     bool isFaceOneBone(aiFace* face);
-    std::pair<Bone*, Bone*> findTransitionPairForFace(aiFace* face);
+    BonePair findTransitionPairForFace(aiFace* face);
 
     static std::string GetMaterialName(aiMaterial* material, const std::string& forceMaterial);
 private:

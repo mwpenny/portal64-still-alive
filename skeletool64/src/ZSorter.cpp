@@ -4,7 +4,7 @@
 
 struct SingleFace {
     aiFace* face;
-    std::pair<Bone*, Bone*> bonePair;
+    BonePair bonePair;
     ExtendedMesh* mesh;
     Material* material;
     aiNode* meshRoot;

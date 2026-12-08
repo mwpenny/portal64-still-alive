@@ -1,6 +1,6 @@
 #include "Definition.h"
 
-bool Definition::operator<(const Definition& other) {
+bool Definition::operator<(const Definition& other) const {
     return Name() < other.Name();
 }
 
