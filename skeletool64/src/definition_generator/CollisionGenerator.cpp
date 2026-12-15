@@ -120,9 +120,9 @@ std::shared_ptr<CollisionGeneratorOutput> generateCollision(const aiScene* scene
         std::move(collidersChunk)
     ));
 
-    collisionFileDef->AddTypeHeader("\"physics/collision_quad.h\"");
     collisionFileDef->AddTypeHeader("\"physics/collision.h\"");
     collisionFileDef->AddTypeHeader("\"physics/collision_object.h\"");
+    collisionFileDef->AddTypeHeader("\"physics/collision_quad.h\"");
     
     fileDefinition.AddDefinition(std::move(collisionFileDef));
 

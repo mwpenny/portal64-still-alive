@@ -369,7 +369,7 @@ void CFileDefinition::GenerateAll(const std::string& headerFileLocation) {
 }
 
 void CFileDefinition::Generate(std::ostream& output, const std::string& location, const std::string& headerFileName) {
-    output << "#include \"" << headerFileName << "\"" << std::endl;
+    output << "#include \"" << headerFileName << "\"" << std::endl << std::endl;
 
     for (auto it = mDefinitions.begin(); it != mDefinitions.end(); ++it) {
 
@@ -401,12 +401,7 @@ void CFileDefinition::GenerateHeader(std::ostream& output, const std::string& he
         }
     }
 
-    std::vector<std::string> includesSorted(includes.size());
-    std::copy(includes.begin(), includes.end(), includesSorted.begin());
-
-    // std::sort(includes.begin(), includes.end());
-
-    for (auto include : includesSorted) {
+    for (auto& include : includes) {
         output << "#include " << include << std::endl;
     }
 
