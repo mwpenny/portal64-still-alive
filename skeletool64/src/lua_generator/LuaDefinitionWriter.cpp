@@ -34,7 +34,7 @@ std::unique_ptr<DataChunk> buildStructureChunk(lua_State* L) {
     
     std::unique_ptr<StructureDataChunk> result(new StructureDataChunk());
 
-    std::vector<std::pair<std::string, std::unique_ptr<DataChunk>>> namedEntries;
+    std::map<std::string, std::unique_ptr<DataChunk>> namedEntries;
     
     lua_pushnil(L);  /* first key */
     while (lua_next(L, topStart) != 0) {
@@ -43,18 +43,13 @@ std::unique_ptr<DataChunk> buildStructureChunk(lua_State* L) {
             auto dataChunk = buildDataChunk(L);
             result->Add(std::move(dataChunk));
         } else if (keyType == LUA_TSTRING) {
-            namedEntries.push_back(std::pair<std::string, std::unique_ptr<DataChunk>>(
-                lua_tostring(L, -2),
-                std::move(buildDataChunk(L))
-            ));
+            namedEntries.emplace(lua_tostring(L, -2), std::move(buildDataChunk(L)));
         }
         lua_pop(L, 1);
     }
 
-    std::sort(namedEntries.begin(), namedEntries.end());
-
-    for (auto& entry : namedEntries) {
-        result->Add(entry.first, std::move(entry.second));
+    for (auto& [name, chunk] : namedEntries) {
+        result->Add(name, std::move(chunk));
     }
 
     return result;

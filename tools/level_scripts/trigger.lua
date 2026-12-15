@@ -48,7 +48,7 @@ local function generate_locations()
     end
 
     sk_definition_writer.add_definition("locations", "struct Location[]", "_geo", location_data)
-    
+
     return result, location_data
 end
 
@@ -69,7 +69,7 @@ end
 local function find_label_locations(steps)
     local result = {}
     local current_index = 1
-    
+
     while current_index <= #steps do
         local step = steps[current_index]
 
@@ -92,8 +92,8 @@ local function generate_cutscene_step(cutscene_name, step, step_index, label_loc
     local result = {}
 
     if step.command == "play_sound" or step.command == "start_sound" and #step.args >= 1 then
-        result.type = step.command == "play_sound" and 
-            sk_definition_writer.raw('CutsceneStepTypePlaySound') or 
+        result.type = step.command == "play_sound" and
+            sk_definition_writer.raw('CutsceneStepTypePlaySound') or
             sk_definition_writer.raw('CutsceneStepTypeStartSound')
         result.playSound = {
             sk_definition_writer.raw(string_starts_with(step.args[1], "SOUNDS_") and step.args[1] or ("SOUNDS_" .. step.args[1])),
@@ -302,35 +302,37 @@ local function generate_cutscenes()
     local cutscene_data = {}
 
     local cutscene_json = yaml_loader.json_contents.cutscenes or {}
-
-    local cutscenes = {}
-
+    local cutscenes_raw = {}
     for cutscene_name, cutscene_steps in pairs(cutscene_json) do
-        table.insert(cutscenes, {
+        table.insert(cutscenes_raw, {
             name = cutscene_name,
             steps = cutscene_steps,
-            macro = sk_definition_writer.raw(sk_definition_writer.add_macro("CUTSCENE_" .. cutscene_name, #cutscenes)),
         })
     end
 
-    for _, cutscene in pairs(cutscenes) do
-        local other_steps = {}
+    table.sort(cutscenes_raw, function(a, b)
+        return a.name < b.name
+    end)
 
+    for index, cutscene in pairs(cutscenes_raw) do
+        cutscene.macro = sk_definition_writer.raw(sk_definition_writer.add_macro("CUTSCENE_" .. cutscene.name, index - 1))
+    end
+
+    for _, cutscene in pairs(cutscenes_raw) do
+        local steps_split = {}
         for _, step_string in pairs(cutscene.steps) do
             local args = util.string_split(step_string, ' ')
 
-            table.insert(other_steps, {
+            table.insert(steps_split, {
                 command = args[1],
                 args = {table.unpack(args, 2)},
             })
         end
 
-        local label_locations = find_label_locations(other_steps)
-
+        local label_locations = find_label_locations(steps_split)
         local steps = {}
-
-        for step_index, step in pairs(other_steps) do
-            table.insert(steps, generate_cutscene_step(cutscene.name, step, step_index, label_locations, cutscenes))
+        for step_index, step in pairs(steps_split) do
+            table.insert(steps, generate_cutscene_step(cutscene.name, step, step_index, label_locations, cutscenes_raw))
         end
 
         sk_definition_writer.add_definition(cutscene.name .. '_steps', 'struct CutsceneStep[]', '_geo', steps)
@@ -338,7 +340,7 @@ local function generate_cutscenes()
         table.insert(cutscenes_result, {
             name = cutscene.name,
             steps = steps,
-            macro = sk_definition_writer.raw(sk_definition_writer.add_macro("CUTSCENE_" .. cutscene.name, #cutscenes_result)),
+            macro = cutscene.macro,
         })
 
         table.insert(cutscene_data, {
@@ -372,15 +374,15 @@ end
 
 local function generate_triggers(cutscenes)
     local result = {}
-    
+
     for _, trigger in pairs(sk_scene.nodes_for_type('@trigger')) do
         local first_mesh = trigger.node.meshes[1]
-        
+
         local triggers = {}
 
         local type_overridden, trigger_type = trigger_type(trigger.arguments[1])
         local arg_idx = type_overridden and 2 or 1
-        
+
         for i = arg_idx, #trigger.arguments, 2 do
             local cutscene_name = trigger.arguments[i]
             local cutscene = cutscene_index(cutscenes, cutscene_name)
@@ -394,10 +396,10 @@ local function generate_triggers(cutscenes)
                 })
             end
         end
-    
+
         if first_mesh then
             local transformed = first_mesh:transform(trigger.node.full_transformation)
-    
+
             table.insert(result, {
                 transformed.bb,
                 sk_definition_writer.reference_to(triggers, 1),
@@ -417,14 +419,9 @@ local triggers = generate_triggers(cutscenes)
 sk_definition_writer.add_definition("triggers", "struct Trigger[]", "_geo", triggers)
 sk_definition_writer.add_definition("cutscenes", "struct Cutscene[]", "_geo", cutscene_data)
 
-local function find_cutscene_index(name)
-    return cutscene_index(cutscenes, name)
-end
-
 return {
     triggers = triggers,
     cutscene_data = cutscene_data,
     location_data = location_data,
     find_location_index = find_location_index,
-    find_cutscene_index = find_cutscene_index,
 }

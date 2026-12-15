@@ -325,7 +325,7 @@ end
 ---@treturn {PendingDefinition,...} result
 local function consume_pending_definitions()
     local result = pending_definitions
-    consume_pending_definitions = {}
+    pending_definitions = {}
     return result
 end
 
