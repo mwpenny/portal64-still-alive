@@ -41,7 +41,7 @@ int RenderChunk::GetTextureHeight() {
     return Material::TextureHeight(mMaterial);
 }
 
-const std::vector<aiFace*>& RenderChunk::GetFaces() {
+const std::vector<aiFace*>& RenderChunk::GetFaces() const {
     if (mBonePair.first == mBonePair.second) {
         auto result = mMesh->mFacesForBone.find(mBonePair.first);
         return result->second;

@@ -269,7 +269,7 @@ void toLua(lua_State* L, Material* material) {
     lua_setfield(L, -2, "macro_name");
 
     lua_createtable(L, 0, material->mProperties.size());
-    for (auto it : material->mProperties) {
+    for (auto& it : material->mProperties) {
         toLua(L, it.second);
         lua_setfield(L, -2, it.first.c_str());
     }

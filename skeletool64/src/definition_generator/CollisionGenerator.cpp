@@ -69,7 +69,7 @@ std::shared_ptr<CollisionGeneratorOutput> generateCollision(const aiScene* scene
 
     std::vector<int> quadRooms;
 
-    for (auto nodeInfo : nodes) {
+    for (auto& nodeInfo : nodes) {
         for (unsigned i = 0; i < nodeInfo.node->mNumMeshes; ++i) {
             aiMesh* mesh = scene->mMeshes[nodeInfo.node->mMeshes[i]];
 

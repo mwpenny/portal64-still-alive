@@ -355,7 +355,7 @@ void CFileDefinition::GenerateAll(const std::string& headerFileLocation) {
     std::string fileNoExtension = replaceExtension(headerFileLocation, "");
     std::string fileNoPath = getBaseName(fileNoExtension);
 
-    for (auto key : keys) {
+    for (auto& key : keys) {
         std::ofstream outputFile;
         outputFile.open(fileNoExtension + key + ".c", std::ios_base::out | std::ios_base::trunc);
         Generate(outputFile, key, fileNoPath + ".h");
@@ -396,7 +396,7 @@ void CFileDefinition::GenerateHeader(std::ostream& output, const std::string& he
     for (auto it = mDefinitions.begin(); it != mDefinitions.end(); ++it) {
         auto headers = (*it)->GetTypeHeaders();
 
-        for (auto header : headers) {
+        for (auto& header : headers) {
             includes.insert(header);
         }
     }
@@ -408,7 +408,7 @@ void CFileDefinition::GenerateHeader(std::ostream& output, const std::string& he
     output << std::endl;
 
     if (mMacros.size()) {
-        for (auto macro : mMacros) {
+        for (auto& macro : mMacros) {
             output << "#define " << macro << std::endl;
         }
         output << std::endl;

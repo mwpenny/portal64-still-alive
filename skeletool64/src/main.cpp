@@ -49,7 +49,7 @@ bool parseMaterials(const std::string& filename, DisplayListSettings& output) {
     parseMaterialFile(file, parseResult);
     output.mMaterials.insert(parseResult.mMaterialFile.mMaterials.begin(), parseResult.mMaterialFile.mMaterials.end());
 
-    for (auto err : parseResult.mErrors) {
+    for (auto& err : parseResult.mErrors) {
         std::cerr << "Error parsing file " << filename << std::endl;
         std::cerr << err.mMessage << std::endl;
     }
@@ -200,7 +200,7 @@ int main(int argc, char *argv[]) {
         {
             NodeGroups nodesByGroup(scene);
 
-            for (auto script : args.mScriptFiles) {
+            for (auto& script : args.mScriptFiles) {
                 std::cout << "Generating definitions from script " << script << std::endl;
                 generateFromLuaScript(args.mInputFile, script, scene, fileDef, nodesByGroup, settings);
             }

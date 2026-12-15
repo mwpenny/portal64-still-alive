@@ -197,7 +197,7 @@ int renderChunkSortGroup(const std::string& nodeName) {
 std::vector<RenderChunk> renderChunksSortByZ(const aiScene* scene, const std::vector<RenderChunk>& source, DisplayListSettings& settings, BoneHierarchy& boneHeirarchy) {
     std::vector<SingleFace> faces;
 
-    for (auto chunk : source) {
+    for (auto& chunk : source) {
         int sortGroup = renderChunkSortGroup(chunk.mMeshRoot->mName.C_Str());
 
         for (auto face : chunk.GetFaces()) {

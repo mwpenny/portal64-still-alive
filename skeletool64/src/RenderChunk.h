@@ -28,7 +28,7 @@ public:
     int GetTextureWidth();
     int GetTextureHeight();
 
-    const std::vector<aiFace*>& GetFaces();
+    const std::vector<aiFace*>& GetFaces() const;
 private:
 };
 

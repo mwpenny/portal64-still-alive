@@ -182,7 +182,7 @@ std::pair<std::string, RenderModeState> gRenderModes[] = {
 
 
 bool findRenderModeByName(const std::string& name, RenderModeState& output) {
-    for (auto pair : gRenderModes) {
+    for (auto& pair : gRenderModes) {
         if (pair.first == name) {
             output = pair.second;
             return true;
@@ -346,7 +346,7 @@ std::unique_ptr<DataChunk> generateRenderMode(const MaterialState& from, const M
     std::string firstName;
     std::string secondName;
 
-    for (auto pair : gRenderModes) {
+    for (auto& pair : gRenderModes) {
         if (pair.second == to.cycle1RenderMode) {
             firstName = pair.first;
         }
