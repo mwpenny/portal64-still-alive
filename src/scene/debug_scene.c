@@ -226,7 +226,7 @@ static void debugSceneRenderMetrics(struct Scene* scene, struct RenderState* ren
 
 void debugSceneInit(struct Scene* scene) {
     scene->freeCameraOffset = gZeroVec;
-    scene->showDebugMetrics = 0;
+    scene->showDebugMetrics = 1;
     scene->showCollisionContacts = 0;
     scene->hideCurrentRoom = 0;
     scene->hideHud = 0;

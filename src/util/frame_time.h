@@ -6,7 +6,7 @@
 extern float gFixedDeltaTime;
 extern Time  gLastFrameTime;
 
-#define FRAME_SKIP          1
+#define FRAME_SKIP          0
 #define FIXED_DELTA_TIME    gFixedDeltaTime
 
 void frameTimeInit(int fps);
