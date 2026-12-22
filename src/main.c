@@ -204,6 +204,23 @@ int main() {
                 }
 #endif
 
+                // HACK
+                static int filterMode = 0;
+
+                if (controllerGetButtonsDown(0, ControllerButtonLeft)) {
+                    filterMode = filterMode - 1;
+                    if (filterMode < 0) {
+                        filterMode = 3;
+                    }
+
+                    displaySetMode(0, filterMode);
+                }
+                if (controllerGetButtonsDown(0, ControllerButtonRight)) {
+                    filterMode = (filterMode + 1) % 4;
+
+                    displaySetMode(0, filterMode);
+                }
+
                 soundPlayerUpdate();
 
                 profileReport();

@@ -39,6 +39,8 @@ u16* graphicsInit(u16* memoryEnd) {
 
 #define CLEAR_COLOR GPACK_RGBA5551(0x32, 0x5D, 0x79, 1)
 
+int gDitherEnabled = 0;
+
 void graphicsCreateTask(struct GraphicsTask* targetTask, GraphicsCallback callback, void* data) {
     struct RenderState *renderState = &targetTask->renderState;
 
@@ -51,7 +53,7 @@ void graphicsCreateTask(struct GraphicsTask* targetTask, GraphicsCallback callba
         gSPDisplayList(renderState->dl++, rdpstateinit_dl);
 	    firsttime = 0;
     }
-    gSPDisplayList(renderState->dl++, setup_rdpstate);
+    gSPDisplayList(renderState->dl++, gDitherEnabled ? setup_rdpstate : setup_rdpstate_non_dithered);
 
     gDPSetDepthImage(renderState->dl++, osVirtualToPhysical(zbuffer));
     gDPPipeSync(renderState->dl++);

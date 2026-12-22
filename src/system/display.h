@@ -14,7 +14,7 @@
 #endif
 
 void displayInit(int interlaced);
-void displaySetMode(int interlaced);
+void displaySetMode(int interlaced, int filterMode);
 void displayClearScreen();
 
 int displayGetFPS();

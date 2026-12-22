@@ -28,24 +28,61 @@ static u8 displayGetTargetMode(int interlaced) {
 #endif
 }
 
-static void displaySetFeatures() {
-    osViSetSpecialFeatures(
-        OS_VI_GAMMA_OFF         |
-        OS_VI_GAMMA_DITHER_OFF  |
-        OS_VI_DIVOT_OFF         |
-        OS_VI_DITHER_FILTER_OFF
-    );
-}
+// static void displaySetFeatures() {
+//     osViSetSpecialFeatures(
+//         OS_VI_GAMMA_OFF         |
+//         OS_VI_GAMMA_DITHER_OFF  |
+//         OS_VI_DIVOT_OFF         |
+//         OS_VI_DITHER_FILTER_OFF
+//     );
+// }
 
 void displayInit(int interlaced) {
     rspSchedulerInit(displayGetTargetMode(interlaced));
-    displaySetFeatures();
+    displaySetMode(interlaced, 0);
+    // displaySetFeatures();
     osViBlack(1);
 }
 
-void displaySetMode(int interlaced) {
-    osViSetMode(&osViModeTable[displayGetTargetMode(interlaced)]);
-    displaySetFeatures();
+extern int gDitherEnabled;
+
+void displaySetMode(int interlaced, int filterMode) {
+    OSViMode* mode = &osViModeTable[displayGetTargetMode(interlaced)];
+
+    // HACK
+
+    mode->comRegs.ctrl &=
+        ~VI_CTRL_GAMMA_ON &
+        ~VI_CTRL_GAMMA_DITHER_ON &
+        ~VI_CTRL_DIVOT_ON &
+        ~VI_CTRL_DITHER_FILTER_ON &
+        ~VI_CTRL_ANTIALIAS_MASK;
+
+    switch (filterMode) {
+        case 0:
+            // No dither, no filters
+            gDitherEnabled = 0;
+            mode->comRegs.ctrl |=  VI_CTRL_ANTIALIAS_MODE_2;
+            break;
+        case 1:
+            // Dither, no filters
+            gDitherEnabled = 1;
+            mode->comRegs.ctrl |=  VI_CTRL_ANTIALIAS_MODE_2;
+            break;
+        case 2:
+            // Dither, dither filter, no antialiasing
+            gDitherEnabled = 1;
+            mode->comRegs.ctrl |= VI_CTRL_DITHER_FILTER_ON | VI_CTRL_ANTIALIAS_MODE_3;
+            break;
+        case 3:
+            // Dither, dither filter, antialiasing
+            gDitherEnabled = 1;
+            mode->comRegs.ctrl |= VI_CTRL_DITHER_FILTER_ON;
+            break;
+    }
+
+    osViSetMode(mode);
+    // displaySetFeatures();
 }
 
 void displayClearScreen() {

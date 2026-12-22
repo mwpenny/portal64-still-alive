@@ -72,6 +72,15 @@ Gfx setup_rdpstate[] = {
     gsSPEndDisplayList(),
 };
 
+Gfx setup_rdpstate_non_dithered[] = {
+    gsDPSetRenderMode(G_RM_OPA_SURF, G_RM_OPA_SURF2),
+    gsDPSetScissor(G_SC_NON_INTERLACE, 0, 0, SCREEN_WD, SCREEN_HT),
+    gsDPSetColorDither(G_CD_DISABLE),
+    gsDPSetTexturePersp(G_TP_PERSP),
+
+    gsSPEndDisplayList(),
+};
+
 Lights1 gInitialLights = gdSPDefLights1(0, 0, 0, 0, 0, 0, 0, 0x7f, 0);
 
 /* intialize the RSP state: */

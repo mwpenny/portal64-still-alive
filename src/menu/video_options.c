@@ -135,7 +135,7 @@ void videoOptionsAction(void* data, int selection, struct MenuAction* action) {
             break;
         case VideoOptionInterlaced:
             sIsInterlacedEnabled = action->state.checkbox.isChecked;
-            displaySetMode(sIsInterlacedEnabled);
+            displaySetMode(sIsInterlacedEnabled, 0);
             break;
         case VideoOptionSubtitles:
             if (action->state.checkbox.isChecked) {
