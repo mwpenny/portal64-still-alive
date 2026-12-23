@@ -49,7 +49,7 @@ function(_add_extract_video_audio_command INPUT_FILE OUTPUT_FILE)
             ${CMAKE_COMMAND} -E make_directory "$<PATH:GET_PARENT_PATH,${OUTPUT_FILE}>"
         COMMAND
             ${FFmpeg_EXECUTABLE}
-            -i ${INPUT_FILE} -vn -loglevel error -y ${OUTPUT_FILE}
+            -i ${INPUT_FILE} -bitexact -vn -loglevel error -y ${OUTPUT_FILE}
         COMMENT
             "Extracting audio from $<PATH:RELATIVE_PATH,${INPUT_FILE},${PROJECT_SOURCE_DIR}>"
         VERBATIM
@@ -367,7 +367,7 @@ function(_add_sound_transform_command_sox SOUND_SCRIPT INPUT_FILE OUTPUT_FILE)
             ${CMAKE_COMMAND} -E make_directory "$<PATH:GET_PARENT_PATH,${OUTPUT_FILE}>"
         COMMAND
             ${Python3_EXECUTABLE} ${RUN_COMMAND}
-            ${Sox_EXECUTABLE} ${INPUT_FILE} @${SOUND_SCRIPT} ${OUTPUT_FILE} -V1
+            ${Sox_EXECUTABLE} ${INPUT_FILE} @${SOUND_SCRIPT} ${OUTPUT_FILE} -R -V1
         COMMENT
             "Transforming $<PATH:RELATIVE_PATH,${INPUT_FILE},${PROJECT_SOURCE_DIR}>"
         VERBATIM

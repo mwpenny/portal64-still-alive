@@ -461,6 +461,7 @@ function(_add_texture_transform_command TEXTURE_SCRIPT OUTPUT_LIST)
         COMMAND
             ${Python3_EXECUTABLE} ${RUN_COMMAND}
             ${ImageMagickConvert_EXECUTABLE}
+            -define png:exclude-chunk=time
             ${INPUT_FILE}
             @${TEXTURE_SCRIPT}
             ${OUTPUT_FILE}

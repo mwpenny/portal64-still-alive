@@ -19,9 +19,10 @@ the [vpk](https://pypi.org/project/vpk/) Python module.
 ## Asset Transformation and Conversion
 
 Some Portal files use formats which are not easy to work with (for example,
-[VTF](https://developer.valvesoftware.com/wiki/VTF) textures). Where relevant, assets are first converted to common formats such as PNG and WAV
-before any further manipulation takes place. These converted-but-unmodified
-files are saved in `portal_pak_dir/` alongside the originals.
+[VTF](https://developer.valvesoftware.com/wiki/VTF) textures). Where relevant,
+assets are first converted to common formats such as PNG and WAV before any
+further manipulation takes place. These converted-but-unmodified files are
+saved in `portal_pak_dir/` alongside the originals.
 
 Parts of the pipeline that modify original game assets (e.g., image cropping,
 sound resampling, etc.) output the resulting files to the `portal_pak_modified/`
