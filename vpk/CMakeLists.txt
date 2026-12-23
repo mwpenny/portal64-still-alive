@@ -5,16 +5,6 @@ set(NORMALIZE_SOUND_PATHS  "${PROJECT_SOURCE_DIR}/tools/sound/normalize_sound_pa
 ####################
 
 # TODO: automatic discovery of game files
-set(VPKS_PORTAL
-    Portal/portal/portal_pak_dir.vpk
-    Portal/portal/portal_pak_000.vpk
-    Portal/portal/portal_pak_001.vpk
-    Portal/portal/portal_pak_002.vpk
-    Portal/portal/portal_pak_003.vpk
-    Portal/portal/portal_pak_004.vpk
-    Portal/portal/portal_pak_005.vpk
-)
-
 set(VPKS_HL2_MISC
     Portal/hl2/hl2_misc_dir.vpk
     Portal/hl2/hl2_misc_000.vpk
@@ -46,6 +36,16 @@ set(VPKS_HL2_TEXTURES
     Portal/hl2/hl2_textures_011.vpk
 )
 
+set(VPKS_PORTAL
+    Portal/portal/portal_pak_dir.vpk
+    Portal/portal/portal_pak_000.vpk
+    Portal/portal/portal_pak_001.vpk
+    Portal/portal/portal_pak_002.vpk
+    Portal/portal/portal_pak_003.vpk
+    Portal/portal/portal_pak_004.vpk
+    Portal/portal/portal_pak_005.vpk
+)
+
 function(_add_vpk_extract_command VPK_LIST OUTPUT_DIR OUTPUT_LIST)
     # If the files do not exist at configuration time, CMake will treat the
     # paths as relative to the build directory, even once they are present.
@@ -62,9 +62,16 @@ function(_add_vpk_extract_command VPK_LIST OUTPUT_DIR OUTPUT_LIST)
     )
     set(MAIN_VPK_STAMP "${PAK_DIR}/${MAIN_VPK_NAME}.stamp")
 
+    set(DEPENDENCIES ${VPK_LIST})
+    if (${OUTPUT_LIST})
+        # Depend on previous VPK
+        list(GET ${OUTPUT_LIST} -1 PREV_OUTPUT)
+        list(APPEND DEPENDENCIES ${PREV_OUTPUT})
+    endif()
+
     add_custom_command(
         DEPENDS
-            ${VPK_LIST}
+            ${DEPENDENCIES}
         OUTPUT
             ${MAIN_VPK_STAMP}
         COMMAND
@@ -82,13 +89,13 @@ function(_add_vpk_extract_command VPK_LIST OUTPUT_DIR OUTPUT_LIST)
     return(PROPAGATE ${OUTPUT_LIST})
 endfunction()
 
-function(_add_normalize_localized_audio_command STAMP_FILE_LIST)
+function(_add_normalize_localized_audio_command OUTPUT_LIST)
     set(AUDIO_FIX_STAMP "${PAK_DIR}/sound_path_normalization.stamp")
 
     add_custom_command(
         DEPENDS
             ${NORMALIZE_SOUND_PATHS}
-            ${${STAMP_FILE_LIST}}
+            ${${OUTPUT_LIST}}
         OUTPUT
             ${AUDIO_FIX_STAMP}
         COMMAND
@@ -103,19 +110,17 @@ function(_add_normalize_localized_audio_command STAMP_FILE_LIST)
         VERBATIM
     )
 
-    list(APPEND ${STAMP_FILE_LIST} ${AUDIO_FIX_STAMP})
-    return(PROPAGATE ${STAMP_FILE_LIST})
+    list(APPEND ${OUTPUT_LIST} ${AUDIO_FIX_STAMP})
+    return(PROPAGATE ${OUTPUT_LIST})
 endfunction()
 
 set(VPK_STAMP_FILES "")
 
-_add_vpk_extract_command("${VPKS_PORTAL}"         ${PAK_DIR} VPK_STAMP_FILES)
+# Order is important because Portal has its own version of some HL2 files
 _add_vpk_extract_command("${VPKS_HL2_MISC}"       ${PAK_DIR} VPK_STAMP_FILES)
 _add_vpk_extract_command("${VPKS_HL2_SOUND_MISC}" ${PAK_DIR} VPK_STAMP_FILES)
-_add_vpk_extract_command("${VPKS_HL2_TEXTURES}"   ${PAK_DIR} VPK_STAMP_FILES
-    # Don't overwrite chapter thumbnails
-    -re "^(?!materials\/vgui\/chapters).*"
-)
+_add_vpk_extract_command("${VPKS_HL2_TEXTURES}"   ${PAK_DIR} VPK_STAMP_FILES)
+_add_vpk_extract_command("${VPKS_PORTAL}"         ${PAK_DIR} VPK_STAMP_FILES)
 
 # Extract audio for each selected additional non-English locale
 foreach(LANGUAGE ${AUDIO_LANGUAGES_LIST})
